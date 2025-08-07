@@ -1,0 +1,181 @@
+@use "../../../styles/variables" as vars;
+
+.loginForm {
+  background: white;
+  border-radius: vars.$border-radius;
+  padding: vars.$spacing-xl;
+  box-shadow: vars.$shadow;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.errorMessage {
+  background-color: #ffeaea;
+  border: 1px solid #ffcccc;
+  border-radius: vars.$border-radius-sm;
+  padding: vars.$spacing-sm;
+  margin-bottom: vars.$spacing-md;
+  color: vars.$error-color;
+  font-size: vars.$font-size-sm;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  .errorIcon {
+    font-size: 1.1rem;
+  }
+}
+
+.footer {
+  text-align: center;
+  margin-top: vars.$spacing-lg;
+  padding-top: vars.$spacing-md;
+  border-top: 1px solid vars.$border-color;
+  
+  .info {
+    margin-bottom: vars.$spacing-md;
+    
+    .mainInfo {
+      font-size: vars.$font-size-sm;
+      color: #666;
+      margin-bottom: 0.5rem;
+      
+      strong {
+        color: vars.$primary-color;
+      }
+    }
+    
+    .infoList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: right;
+      
+      li {
+        font-size: vars.$font-size-sm;
+        color: #666;
+        margin-bottom: 0.25rem;
+        padding-right: 1rem;
+        position: relative;
+        
+        &:before {
+          content: "•";
+          color: vars.$primary-color;
+          position: absolute;
+          right: 0;
+        }
+      }
+    }
+  }
+  
+  .testNumbers {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: vars.$border-radius-sm;
+    padding: vars.$spacing-sm;
+    
+    .testTitle {
+      font-size: vars.$font-size-sm;
+      color: #666;
+      margin-bottom: 0.5rem;
+      
+      strong {
+        color: vars.$primary-color;
+      }
+    }
+    
+    .numbers {
+      display: flex;
+      justify-content: center;
+      gap: vars.$spacing-sm;
+      flex-wrap: wrap;
+      
+      .number {
+        background-color: vars.$primary-color;
+        color: white;
+        padding: 0.25rem 0.5rem;
+        border-radius: vars.$border-radius-sm;
+        font-size: vars.$font-size-sm;
+        font-family: monospace;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background-color: vars.$primary-hover;
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .numbers {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: vars.$spacing-xl;
+  
+  .title {
+    font-size: vars.$font-size-xl;
+    font-weight: 600;
+    color: vars.$text-color;
+    margin-bottom: vars.$spacing-sm;
+  }
+  
+  .subtitle {
+    color: #666;
+    font-size: vars.$font-size-sm;
+  }
+}
+
+.formGroup {
+  margin-bottom: vars.$spacing-lg;
+}
+
+.submitButton {
+  margin-top: vars.$spacing-md;
+}
+
+.errorMessage {
+  background-color: #ffeaea;
+  border: 1px solid #ffcccc;
+  border-radius: vars.$border-radius-sm;
+  padding: vars.$spacing-sm;
+  margin-bottom: vars.$spacing-md;
+  color: vars.$error-color;
+  font-size: vars.$font-size-sm;
+  text-align: center;
+}
+
+.footer {
+  text-align: center;
+  margin-top: vars.$spacing-lg;
+  padding-top: vars.$spacing-md;
+  border-top: 1px solid vars.$border-color;
+  
+  .info {
+    font-size: vars.$font-size-sm;
+    color: #666;
+    line-height: 1.5;
+  }
+}
+
+.loading {
+  .submitButton {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+@media (max-width: vars.$mobile) {
+  .loginForm {
+    padding: vars.$spacing-lg;
+    margin: 0 vars.$spacing-sm;
+  }
+}
